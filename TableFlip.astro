@@ -1,0 +1,38 @@
+---
+// Import component: `import TableFlip from 'path/to/components/TableFlip.astro'`
+// Usage: `<TableFlip/>`, Output: `(╯°□°)╯︵ ┻━┻`
+// Usage: `<TableFlip type="angry"/>`, Output: `(╯°Д°)╯︵ ┻━┻`
+// Usage: `<TableFlip type="putback"/>`, Output: `┬─┬ ノ( º _ ºノ)`
+// Usage: `<TableFlip type="left"/>`, Output: `┻━┻ ︵╰(°□°╰)`
+
+// Usage: `<TableFlip>content</TableFlip>`, Output: `(╯°□°)╯︵ content`
+
+// Use with https://github.com/sec-ml/MDX-Astro-Custom-Components/blob/main/Flip.astro
+// Usage: `<TableFlip><Flip>Text</Flip></TableFlip>`, Output: `(╯°□°)╯︵ ʇxǝ⊥`
+
+const slotContent = await Astro.slots.render('default');
+
+// Strip HTML to allow other components as children.
+function stripHtml(html: string) {
+  return html.replace(/<[^>]+>/g, "");
+}
+
+const type = Astro.props.type ?? "right"; // Default to right flip
+
+// If no slot content, use default table flip characters.
+const table = slotContent && slotContent.trim() ? stripHtml(slotContent) : "┻━┻";
+const putbackTable = slotContent && slotContent.trim() ? stripHtml(slotContent) : "┬─┬";
+
+let flipTable = "";
+if (type === "angry") {
+  flipTable = `(╯°Д°)╯︵ ${table}`; // (╯°Д°)╯︵ ┻━┻
+} else if (type === "putback") {
+  flipTable = `${putbackTable} ノ( º _ ºノ)`; // ┬─┬ ノ( º _ ºノ)
+} else if (type === "left") {
+  flipTable = `${table} ︵╰(°□°╰)`; // ┻━┻ ︵╰(°□°╰)
+} else {
+  // default: right flip
+  flipTable = `(╯°□°)╯︵ ${table}`; // (╯°□°)╯︵ ┻━┻
+}
+---
+{flipTable}
