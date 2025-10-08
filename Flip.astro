@@ -1,0 +1,12 @@
+---
+// Install: `npm i flip-text`
+// Import component: `import Flip from 'path/to/components/Flip.astro'`
+// Usage: `<Flip>Text to flip</Flip>`
+// Output: `dᴉlɟ oʇ ʇxǝ⊥`
+
+import flip from 'flip-text'
+
+const raw = (await Astro.slots.render('default')) ?? ''
+const flipped = flip(raw)
+---
+<span>{flipped}</span>
